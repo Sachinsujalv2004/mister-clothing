@@ -1,0 +1,64 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.misterclothing.g2w.trial'
+    compileSdk 36
+    buildFeatures { buildConfig true }
+    defaultConfig {
+        applicationId 'com.misterclothing.app'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '0.1'
+    }
+    signingConfigs {
+        release {
+            if (System.getenv('G2W_RELEASE_KEYSTORE')) {
+                storeFile file(System.getenv('G2W_RELEASE_KEYSTORE'))
+                storePassword System.getenv('G2W_RELEASE_STORE_PASSWORD')
+                keyAlias System.getenv('G2W_RELEASE_KEY_ALIAS') ?: 'mister-clothing'
+                keyPassword System.getenv('G2W_RELEASE_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        debug { applicationIdSuffix '.trial' }
+        assisted {
+            initWith debug
+            applicationIdSuffix '.assisted'
+            versionNameSuffix '-whatsapp-picker-test'
+            manifestPlaceholders = [stockSharingAppLabel: 'Mister Share Test']
+            matchingFallbacks = ['debug']
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+            manifestPlaceholders = [stockSharingAppLabel: 'Mister Clothing']
+        }
+    }
+    sourceSets {
+        [assisted, release].each { variantSources ->
+            variantSources.manifest.srcFile 'src/stockSharing/AndroidManifest.xml'
+            variantSources.java.srcDir 'src/stockSharing/java'
+            variantSources.res.srcDir 'src/stockSharing/res'
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    testOptions { unitTests.includeAndroidResources = true }
+}
+androidComponents {
+    onVariants(selector().withBuildType('assisted')) { variant ->
+        variant.outputs.each { it.versionCode.set(4) }
+    }
+    onVariants(selector().withBuildType('release')) { variant ->
+        variant.outputs.each {
+            it.versionCode.set(1)
+            it.versionName.set('1.0')
+        }
+    }
+}
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'androidx.core:core:1.15.0'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+}

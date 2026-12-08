@@ -1,0 +1,25 @@
+.vercel/
+node_modules/
+.next/
+cdk.out/
+.env
+.env.*
+!.env.example
+android/.gradle/
+android/**/build/
+android/local.properties
+android/**/*.jks
+android/**/*.keystore
+*.log
+.worktrees/
+.superpowers/
+_node_modules_incomplete/
+_package-lock.incomplete.json
+_package-lock.second-incomplete.json
+*.tsbuildinfo
+.vercel
+.env*
+!.env.example
+
+# Release signing key and passwords: never commit
+artifacts/android/signing/

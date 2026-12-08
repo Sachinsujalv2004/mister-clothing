@@ -1,0 +1,4 @@
+import type {StockView} from "./stock-view";
+export function filterStock(items:StockView[],query:string,category:string,tag:string){const needle=query.trim().toLocaleLowerCase("en-IN");return items.filter(item=>(category==="All"||!category||item.category===category)&&(!tag||item.tags.includes(tag))&&(!needle||[item.name,item.sku,item.brand,item.fabric,...item.tags].join(" ").toLocaleLowerCase("en-IN").includes(needle)));}
+export type SelectionEvent={type:"toggle";id:string}|{type:"select-visible"|"deselect-visible";ids:string[]}|{type:"clear"};
+export function selectionReducer(state:string[],event:SelectionEvent){if(event.type==="clear")return[];if(event.type==="toggle")return state.includes(event.id)?state.filter(id=>id!==event.id):[...state,event.id];if(event.type==="deselect-visible")return state.filter(id=>!event.ids.includes(id));const seen=new Set(state);return[...state,...event.ids.filter(id=>!seen.has(id)&&seen.add(id))];}

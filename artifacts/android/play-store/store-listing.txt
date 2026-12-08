@@ -1,0 +1,25 @@
+APP NAME
+Mister Clothing
+
+SHORT DESCRIPTION
+Browse stock and share photos with descriptions to WhatsApp, one stock at a time
+
+FULL DESCRIPTION
+Mister Clothing is the stock catalogue app for the Mister Clothing team. Find any style in seconds and send it to customers on WhatsApp with its photos and description ready.
+
+Browse your stock
+• Photo-led stock cards with prices, quantities and tags
+• Search, filter and organise stock into collections and catalogues
+
+Share to WhatsApp
+• Select one or many stock items and share them in one flow
+• Each stock is sent as its own message, with its photos and description together
+• Optional assisted sharing fills in the stock caption in WhatsApp for you. You turn it on yourself in Android Accessibility settings and can turn it off at any time
+• Optionally send to several customers chosen from your phone contacts. Contacts stay on your phone and are never uploaded
+
+Secure and private
+• Sign-in is for Mister Clothing team members; accounts are created by the business owner
+• Secure HTTPS connection, no ads and no tracking
+• Stay signed in between visits; sessions end after 12 hours or when you sign out
+
+Requires Android 8.0 or newer and WhatsApp for sharing.

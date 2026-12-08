@@ -1,0 +1,60 @@
+{
+  "name": "mister-clothing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "26.x"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "cdk:synth": "cdk synth"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1163.0",
+    "@aws-sdk/client-lambda": "^3.1163.0",
+    "@aws-sdk/client-s3": "^3.1163.0",
+    "@aws-sdk/client-sqs": "^3.1163.0",
+    "@aws-sdk/lib-dynamodb": "^3.1163.0",
+    "@aws-sdk/s3-presigned-post": "^3.1163.0",
+    "@aws-sdk/s3-request-presigner": "^3.1163.0",
+    "hash-wasm": "^4.12.0",
+    "jose": "^6.1.2",
+    "lucide-react": "^1.70.0",
+    "next": "16.4.5",
+    "pdf-lib": "^1.17.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "uuid": "^13.0.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.0",
+    "@types/aws-lambda": "^8.10.164",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "aws-cdk": "2.1148.0",
+    "aws-cdk-lib": "2.275.0",
+    "constructs": "^10.4.3",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.1",
+    "eslint-config-next": "16.4.5",
+    "jsdom": "^27.1.0",
+    "tsx": "^4.20.6",
+    "typescript": "6.0.3",
+    "vite": "8.3.6",
+    "vitest": "5.1.0"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "regions": ["bom1"],
+  "buildCommand": "env -u npm_config_cache_dir -u pnpm_config_cache_dir npm run build",
+  "installCommand": "env -u npm_config_cache_dir -u pnpm_config_cache_dir npm ci"
+}

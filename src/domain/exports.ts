@@ -1,0 +1,5 @@
+import { z } from "zod";
+export const exportInputSchema=z.object({itemIds:z.array(z.string().min(1).max(100)).min(1).max(90),imageIds:z.array(z.string().min(1).max(100)).max(100).default([]),includeSeller:z.boolean().default(true),includePrice:z.boolean().default(true),includeStock:z.boolean().default(false),message:z.string().max(8000).default("")});
+export type ExportInput=z.infer<typeof exportInputSchema>;
+type PublicItem={name:string;sku:string;description:string;fabric:string;moq:number;price:number;quantity:number};
+export function formatShareMessage(items:PublicItem[],options:{includeSeller:boolean;includePrice:boolean;includeStock:boolean;sellerName:string}){return`${options.includeSeller?`${options.sellerName}\n\n`:""}${items.map(item=>`${item.name} | ${item.sku}\n${item.description}${item.fabric?`\n${item.fabric}`:""}\nMOQ: ${item.moq} pcs${options.includePrice?`\n₹${item.price.toLocaleString("en-IN")} / piece`:""}${options.includeStock?`\nAvailable: ${item.quantity} pcs`:""}`).join("\n\n────────────\n\n")}`;}

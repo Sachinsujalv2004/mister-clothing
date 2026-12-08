@@ -1,0 +1,27 @@
+Section,Question / data type,Answer,Details for Play Console,Why (source in the app)
+Data collection and security,Does your app collect or share any of the required user data types?,Yes,Collects only; nothing is shared,"Accounts, display names and stock photos are stored on the server"
+Data collection and security,Is all of the user data collected by your app encrypted in transit?,Yes,,HTTPS only; unencrypted traffic is blocked in the app (usesCleartextTraffic=false)
+Data collection and security,Which of the following methods of account creation does your app support?,Other,Accounts are created by the business owner; there is no sign-up in the app,Team accounts are created on the portal's Team page
+Data collection and security,Delete account URL,https://mister-clothing.vercel.app/delete-account,,Public page explaining how to request deletion
+Data collection and security,"Do you provide a way for users to request that some or all of their data is deleted, without requiring them to delete their account?",No,,Deletion is handled per account
+Personal info,Name,Collected,"Shared: No | Processed ephemerally: No | Required | Purposes: App functionality, Account management",Display name on the user profile
+Personal info,User IDs,Collected,"Shared: No | Processed ephemerally: No | Required | Purposes: App functionality, Account management",Username used to sign in
+Personal info,Email address,Not collected,,No email field on accounts
+Personal info,Address,Not collected,,
+Personal info,Phone number,Not collected,,The user's own phone number is never asked for
+Personal info,Race and ethnicity / Political or religious beliefs / Sexual orientation / Other info,Not collected,,
+Photos and videos,Photos,Collected,Shared: No | Processed ephemerally: No | Optional | Purposes: App functionality,Product photos uploaded to the stock catalogue
+Photos and videos,Videos,Not collected,,
+Contacts,Contacts,Not collected,Do not declare,Read only on the phone when the user picks 'Phone contacts'; never sent to the server
+Location,Approximate location / Precise location,Not collected,,"IP addresses are used only to limit sign-in attempts, not for location"
+Financial info,All types,Not collected,,No payments or purchases
+Health and fitness,All types,Not collected,,
+Messages,Emails / SMS or MMS / Other in-app messages,Not collected,,"Messages are sent in WhatsApp, not through the app's server"
+Audio files,All types,Not collected,,
+Files and docs,Files and docs,Not collected,,
+Calendar,Calendar events,Not collected,,
+App activity,All types,Not collected,,No analytics
+Web browsing,Web browsing history,Not collected,,
+App info and performance,Crash logs / Diagnostics / Other,Not collected,,No crash reporting or analytics libraries
+Device or other IDs,Device or other IDs,Not collected,,No advertising ID or device identifiers are used
+Accessibility service,Accessibility data,Not collected,Do not declare in Data safety; covered by the separate Accessibility API declaration,"Processed on the phone only, inside WhatsApp"

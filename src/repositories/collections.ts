@@ -1,0 +1,24 @@
+import { GetCommand, QueryCommand, TransactWriteCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb";
+import { dynamo } from "@/aws/dynamo/client";
+import { parseEnv } from "@/config/env";
+import { newId } from "@/domain/security";
+import type { CollectionInput } from "@/domain/collections";
+import { mergeCollectionItemIds } from "@/domain/collections";
+import { workspacePartition } from "./keys";
+import {listStockByTag} from "./inventory";
+
+const table=()=>{const name=parseEnv().G2W_CATALOGUES_TABLE;if(!name)throw new Error("Collections are not configured");return name;};
+const collectionPk=(workspaceId:string,id:string)=>`${workspacePartition(workspaceId)}#COLLECTION#${id}`;
+const entrySk=(revision:number,index:number)=>`ENTRY#${String(revision).padStart(6,"0")}#${String(index).padStart(3,"0")}`;
+export async function createCollection(workspaceId:string,creatorUserId:string,input:CollectionInput){const name=table(),id=newId(),now=new Date().toISOString(),header={pk:workspacePartition(workspaceId),sk:`COLLECTION#${id}`,entity:"collection",collectionId:id,...input,entries:undefined,itemCount:input.entries.length,revision:1,archived:false,creatorUserId,createdAt:now,updatedAt:now};const writes=[{Put:{TableName:name,Item:header,ConditionExpression:"attribute_not_exists(pk) AND attribute_not_exists(sk)"}},...input.entries.map((entry,index)=>({Put:{TableName:name,Item:{pk:collectionPk(workspaceId,id),sk:entrySk(1,index),...entry,revision:1}}}))];await dynamo().send(new TransactWriteCommand({TransactItems:writes}));return header;}
+export async function listCollections(workspaceId:string){const result=await dynamo().send(new QueryCommand({TableName:table(),KeyConditionExpression:"pk=:pk AND begins_with(sk,:prefix)",ExpressionAttributeValues:{":pk":workspacePartition(workspaceId),":prefix":"COLLECTION#"},ConsistentRead:true}));return(result.Items??[]).filter(item=>!item.archived);}
+export async function getCollection(workspaceId:string,id:string){const name=table(),header=(await dynamo().send(new GetCommand({TableName:name,Key:{pk:workspacePartition(workspaceId),sk:`COLLECTION#${id}`},ConsistentRead:true}))).Item;if(!header)return null;const revision=Number(header.revision),rows=await dynamo().send(new QueryCommand({TableName:name,KeyConditionExpression:"pk=:pk AND begins_with(sk,:prefix)",ExpressionAttributeValues:{":pk":collectionPk(workspaceId,id),":prefix":`ENTRY#${String(revision).padStart(6,"0")}#`},ConsistentRead:true}));return{...header,entries:rows.Items??[]};}
+export async function updateCollection(workspaceId:string,id:string,input:CollectionInput,expectedRevision:number){const name=table(),revision=expectedRevision+1,now=new Date().toISOString(),writes=[{Update:{TableName:name,Key:{pk:workspacePartition(workspaceId),sk:`COLLECTION#${id}`},UpdateExpression:"SET #name=:name, description=:description, itemCount=:count, revision=:next, updatedAt=:now",ConditionExpression:"revision=:expected AND archived=:false",ExpressionAttributeNames:{"#name":"name"},ExpressionAttributeValues:{":name":input.name,":description":input.description,":count":input.entries.length,":next":revision,":now":now,":expected":expectedRevision,":false":false}}},...input.entries.map((entry,index)=>({Put:{TableName:name,Item:{pk:collectionPk(workspaceId,id),sk:entrySk(revision,index),...entry,revision}}}))];await dynamo().send(new TransactWriteCommand({TransactItems:writes}));return getCollection(workspaceId,id);}
+export async function archiveCollection(workspaceId:string,id:string,expectedRevision:number){await dynamo().send(new UpdateCommand({TableName:table(),Key:{pk:workspacePartition(workspaceId),sk:`COLLECTION#${id}`},UpdateExpression:"SET archived=:true, revision=:next, updatedAt=:now",ConditionExpression:"revision=:expected",ExpressionAttributeValues:{":true":true,":next":expectedRevision+1,":expected":expectedRevision,":now":new Date().toISOString()}}));}
+export async function resolveCollectionItems(workspaceId:string,id:string){
+  const collection=await getCollection(workspaceId,id) as (Record<string,unknown>&{entries:Record<string,unknown>[]})|null;if(!collection||collection.archived)throw new Error("Collection not found");
+  const entries=collection.entries as Record<string,unknown>[],explicit=entries.filter(entry=>entry.type==="item").map(entry=>String(entry.value));
+  const matches=await Promise.all(entries.filter(entry=>entry.type==="tag").map(entry=>listStockByTag(workspaceId,String(entry.value))));
+  return{name:String(collection.name),items:[...new Set([...explicit,...matches.flat().map(item=>String(item.itemId))])]};
+}
+export async function resolveCollectionPage(workspaceId:string,id:string,limit=24,cursor=0){const resolved=await resolveCollectionItems(workspaceId,id);if(!Number.isInteger(limit)||limit<1||limit>100||!Number.isInteger(cursor)||cursor<0)throw new Error("Invalid collection page");return mergeCollectionItemIds(resolved.items,[],limit,cursor);}
