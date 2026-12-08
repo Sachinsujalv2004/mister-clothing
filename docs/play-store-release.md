@@ -9,7 +9,7 @@ Replace every **[FILL IN]** before submitting. Those details are not in the repo
 | Package name | `com.misterclothing.app` |
 | Version | 1.0 (version code 1) |
 | Target API | 36 |
-| Upload key SHA-256 | `[filled in after the first signed build]` |
+| Upload key SHA-256 | `4D:34:F6:38:E7:C4:06:25:6D:A0:1B:FC:13:22:AA:AD:70:3B:D0:40:56:3C:75:50:DB:39:D3:31:9E:B3:EB:6F` |
 
 Check that the upload key fingerprint matches **Setup → App integrity** in Play Console.
 
